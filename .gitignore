@@ -6,3 +6,9 @@ setup-code.txt
 dist/
 node_modules/
 gate-password.txt
+
+local-data/
+office.mjs
+__pycache__/
+images/*.svg
+*.zip

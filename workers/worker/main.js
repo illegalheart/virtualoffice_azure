@@ -323,6 +323,7 @@ export class Office {
         if (request.headers.get("upgrade") !== "websocket")
           return new Response("expected websocket", { status: 426, headers });
         if (!x) return json({ error: "ログインしてください" }, 401);
+        if (this.ctx.upgrade) return this.ctx.upgrade(uid, sess.exp);
         const pair = new WebSocketPair();
         this.ctx.acceptWebSocket(pair[1]);
         pair[1].serializeAttachment({ uid, exp: sess.exp });
